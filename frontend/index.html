@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NephroGuard | CKD Prediction & Analysis</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/your-code.js" crossorigin="anonymous"></script> <!-- Placeholder for icons -->
+</head>
+<body class="dark-theme">
+    <div class="glow-bg"></div>
+    
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🧬</span>
+            <span class="logo-text">Nephro<span>Guard</span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#explain">About CKD</a></li>
+            <li><a href="#predict">Predictor</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <h1 class="animate-up">Predict Chronic Kidney Disease with <span class="gradient-text">Precision AI</span></h1>
+                <p class="animate-up delay-1">Leveraging state-of-the-art Deep Learning ensembles (RNN, LSTM, GRU) to detect early-stage renal dysfunction.</p>
+                <div class="hero-btns animate-up delay-2">
+                    <a href="#predict" class="btn btn-primary">Start Prediction</a>
+                    <a href="#explain" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-visual animate-fade">
+                <div class="dna-animation"></div>
+                <div class="stat-card floating">
+                    <span class="stat-value">98.4%</span>
+                    <span class="stat-label">Model Accuracy</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Explain Section -->
+        <section id="explain" class="explain-section">
+            <div class="section-header">
+                <h2>Understanding <span class="gradient-text">CKD</span></h2>
+                <p>Chronic Kidney Disease is a progressive condition where kidneys lose function over time.</p>
+            </div>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="icon">🔍</div>
+                    <h3>Early Detection</h3>
+                    <p>CKD often has no symptoms in early stages. AI can detect subtle patterns in biomarkers before they become critical.</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon">📉</div>
+                    <h3>Progression</h3>
+                    <p>Unmanaged CKD can lead to kidney failure, requiring dialysis or transplant. Early intervention is key.</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon">🛡️</div>
+                    <h3>Prevention</h3>
+                    <p>Monitoring blood pressure, glucose, and renal biomarkers significantly reduces the risk of progression.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Predictor Section -->
+        <section id="predict" class="predict-section">
+            <div class="predictor-container glass-card">
+                <div class="predictor-header">
+                    <h2>Disease <span class="gradient-text">Predictor</span></h2>
+                    <div class="sample-loader">
+                        <label for="sampleSelector">Quick Load Scenario:</label>
+                        <select id="sampleSelector">
+                            <option value="">-- Select a Patient Profile --</option>
+                        </select>
+                    </div>
+                    <div class="step-indicator">
+                        <div class="step active" data-step="1"></div>
+                        <div class="step" data-step="2"></div>
+                        <div class="step" data-step="3"></div>
+                        <div class="step" data-step="4"></div>
+                        <div class="step" data-step="5"></div>
+                        <div class="step" data-step="6"></div>
+                    </div>
+                </div>
+
+                <form id="predictionForm">
+                    <!-- Step 1: Patient Profile -->
+                    <div class="form-step active" id="step1">
+                        <h3>Patient Profile</h3>
+                        <div class="input-grid">
+                            <div class="input-group">
+                                <label for="Age">Age</label>
+                                <input type="number" id="Age" name="Age" placeholder="e.g. 55" value="55" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="Gender">Gender</label>
+                                <select id="Gender" name="Gender" required>
+                                    <option value="0">Male</option>
+                                    <option value="1">Female</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="Ethnicity">Ethnicity</label>
+                                <select id="Ethnicity" name="Ethnicity" required>
+                                    <option value="0">Caucasian</option>
+                                    <option value="1">African American</option>
+                                    <option value="2">Hispanic</option>
+                                    <option value="3">Asian</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="SocioeconomicStatus">Socioeconomic Status (1-3)</label>
+                                <select id="SocioeconomicStatus" name="SocioeconomicStatus">
+                                    <option value="1">Low</option>
+                                    <option value="2">Medium</option>
+                                    <option value="3">High</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="EducationLevel">Education Level (1-4)</label>
+                                <select id="EducationLevel" name="EducationLevel">
+                                    <option value="1">None</option>
+                                    <option value="2">High School</option>
+                                    <option value="3">Bachelors</option>
+                                    <option value="4">Higher</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Medical History -->
+                    <div class="form-step" id="step2">
+                        <h3>Medical History</h3>
+                        <div class="input-grid">
+                            <div class="input-group">
+                                <label for="FamilyHistoryKidneyDisease">Family History of CKD</label>
+                                <select id="FamilyHistoryKidneyDisease" name="FamilyHistoryKidneyDisease">
+                                    <option value="0">No</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="FamilyHistoryHypertension">Family History of Hypertension</label>
+                                <select id="FamilyHistoryHypertension" name="FamilyHistoryHypertension">
+                                    <option value="0">No</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="FamilyHistoryDiabetes">Family History of Diabetes</label>
+                                <select id="FamilyHistoryDiabetes" name="FamilyHistoryDiabetes">
+                                    <option value="0">No</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="PreviousAcuteKidneyInjury">Previous Acute Kidney Injury</label>
+                                <select id="PreviousAcuteKidneyInjury" name="PreviousAcuteKidneyInjury">
+                                    <option value="0">No</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="UrinaryTractInfections">Chronic UTIs</label>
+                                <select id="UrinaryTractInfections" name="UrinaryTractInfections">
+                                    <option value="0">No</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Vitals & Glucose -->
+                    <div class="form-step" id="step3">
+                        <h3>Vitals & Blood Sugar</h3>
+                        <div class="input-grid">
+                            <div class="input-group">
+                                <label for="SystolicBP">Systolic BP (mmHg)</label>
+                                <input type="number" id="SystolicBP" name="SystolicBP" value="120">
+                            </div>
+                            <div class="input-group">
+                                <label for="DiastolicBP">Diastolic BP (mmHg)</label>
+                                <input type="number" id="DiastolicBP" name="DiastolicBP" value="80">
+                            </div>
+                            <div class="input-group">
+                                <label for="FastingBloodSugar">Fasting Blood Sugar (mg/dL)</label>
+                                <input type="number" id="FastingBloodSugar" name="FastingBloodSugar" value="100">
+                            </div>
+                            <div class="input-group">
+                                <label for="HbA1c">HbA1c (%)</label>
+                                <input type="number" step="0.1" id="HbA1c" name="HbA1c" value="5.7">
+                            </div>
+                            <div class="input-group">
+                                <label for="PhysicalActivity">Physical Activity (hrs/wk)</label>
+                                <input type="number" id="PhysicalActivity" name="PhysicalActivity" value="3">
+                            </div>
+                            <div class="input-group">
+                                <label for="DietQuality">Diet Quality (1-10)</label>
+                                <input type="range" id="DietQuality" name="DietQuality" min="1" max="10" value="5">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Renal Function -->
+                    <div class="form-step" id="step4">
+                        <h3>Kidney Function (Critical)</h3>
+                        <div class="input-grid">
+                            <div class="input-group">
+                                <label for="SerumCreatinine">Serum Creatinine (mg/dL)</label>
+                                <input type="number" step="0.01" id="SerumCreatinine" name="SerumCreatinine" value="1.0">
+                            </div>
+                            <div class="input-group">
+                                <label for="BUNLevels">BUN Levels (mg/dL)</label>
+                                <input type="number" id="BUNLevels" name="BUNLevels" value="15">
+                            </div>
+                            <div class="input-group">
+                                <label for="GFR">GFR (mL/min/1.73m²)</label>
+                                <input type="number" id="GFR" name="GFR" value="90">
+                            </div>
+                            <div class="input-group">
+                                <label for="ProteinInUrine">Protein in Urine</label>
+                                <select id="ProteinInUrine" name="ProteinInUrine">
+                                    <option value="0">Normal</option>
+                                    <option value="1">Abnormal</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="ACR">ACR (Albumin-to-Creatinine Ratio)</label>
+                                <input type="number" id="ACR" name="ACR" value="10">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Blood & Lipids -->
+                    <div class="form-step" id="step5">
+                        <h3>Blood & Electrolytes</h3>
+                        <div class="input-grid">
+                            <div class="input-group">
+                                <label for="HemoglobinLevels">Hemoglobin (g/dL)</label>
+                                <input type="number" step="0.1" id="HemoglobinLevels" name="HemoglobinLevels" value="14.0">
+                            </div>
+                            <div class="input-group">
+                                <label for="SerumElectrolytesSodium">Sodium (mEq/L)</label>
+                                <input type="number" id="SerumElectrolytesSodium" name="SerumElectrolytesSodium" value="140">
+                            </div>
+                            <div class="input-group">
+                                <label for="SerumElectrolytesPotassium">Potassium (mEq/L)</label>
+                                <input type="number" step="0.1" id="SerumElectrolytesPotassium" name="SerumElectrolytesPotassium" value="4.0">
+                            </div>
+                            <div class="input-group">
+                                <label for="CholesterolTotal">Total Cholesterol (mg/dL)</label>
+                                <input type="number" id="CholesterolTotal" name="CholesterolTotal" value="180">
+                            </div>
+                            <div class="input-group">
+                                <label for="CholesterolLDL">LDL (mg/dL)</label>
+                                <input type="number" id="CholesterolLDL" name="CholesterolLDL" value="100">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 6: Lifestyle & Symptoms -->
+                    <div class="form-step" id="step6">
+                        <h3>Lifestyle & Clinical</h3>
+                        <div class="input-grid">
+                            <div class="input-group">
+                                <label for="Smoking">Smoking</label>
+                                <select id="Smoking" name="Smoking">
+                                    <option value="0">No</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="AlcoholConsumption">Alcohol (units/week)</label>
+                                <input type="number" id="AlcoholConsumption" name="AlcoholConsumption" value="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="Edema">Edema (Swelling)</label>
+                                <select id="Edema" name="Edema">
+                                    <option value="0">No</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="FatigueLevels">Fatigue (1-10)</label>
+                                <input type="range" id="FatigueLevels" name="FatigueLevels" min="0" max="10" value="2">
+                            </div>
+                            <div class="input-group">
+                                <label for="QualityOfLifeScore">Quality of Life (0-100)</label>
+                                <input type="number" id="QualityOfLifeScore" name="QualityOfLifeScore" value="80">
+                            </div>
+                        </div>
+                        <p class="form-notice">Note: Other features will be set to defaults for this demo.</p>
+                    </div>
+                    
+                    <!-- Form actions -->
+                    <div class="form-actions">
+                        <button type="button" id="prevBtn" class="btn btn-secondary" disabled>Back</button>
+                        <button type="button" id="nextBtn" class="btn btn-primary">Next</button>
+                    </div>
+                </form>
+
+                <!-- Loading Overlay -->
+                <div id="loadingOverlay" class="overlay hidden">
+                    <div class="loader"></div>
+                    <p>Analyzing biomarkers...</p>
+                </div>
+
+                <!-- Result View -->
+                <div id="resultView" class="result-view hidden">
+                    <div class="result-header">
+                        <h3>Analysis Results</h3>
+                        <button id="resetBtn" class="btn-text">New Prediction</button>
+                    </div>
+                    <div class="result-content">
+                        <div class="prediction-main">
+                            <div class="score-ring">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="bg" cx="50" cy="50" r="45"></circle>
+                                    <circle class="meter" cx="50" cy="50" r="45"></circle>
+                                </svg>
+                                <div class="score-text">
+                                    <span id="metaScore">0%</span>
+                                    <label>Risk Level</label>
+                                </div>
+                            </div>
+                            <div class="prediction-status">
+                                <h4 id="predictionText">Calculating...</h4>
+                                <p id="predictionSubtext">Based on ensemble meta-learner.</p>
+                            </div>
+                        </div>
+                        <div class="model-breakdown">
+                            <div class="model-stat">
+                                <label>RNN Probability</label>
+                                <div class="progress-bar"><div id="rnnBar" style="width: 0%"></div></div>
+                                <span id="rnnVal">0%</span>
+                            </div>
+                            <div class="model-stat">
+                                <label>LSTM Probability</label>
+                                <div class="progress-bar"><div id="lstmBar" style="width: 0%"></div></div>
+                                <span id="lstmVal">0%</span>
+                            </div>
+                            <div class="model-stat">
+                                <label>GRU Probability</label>
+                                <div class="progress-bar"><div id="gruBar" style="width: 0%"></div></div>
+                                <span id="gruVal">0%</span>
+                            </div>
+                        </div>
+                        <div class="debug-panel">
+                            <button id="toggleDebug" class="btn-link" type="button">View Raw Model Data ↓</button>
+                            <div id="debugContent" class="debug-content hidden">
+                                <h4>Raw API Data Exchange</h4>
+                                <div class="debug-section">
+                                    <label>Sent to Server:</label>
+                                    <pre id="rawInput"></pre>
+                                </div>
+                                <div class="debug-section">
+                                    <label>Received from Server:</label>
+                                    <pre id="rawOutput"></pre>
+                                </div>
+                                <div class="debug-actions">
+                                    <button id="downloadProofBtn" class="btn btn-secondary btn-sm">Download Python Proof Script (.py)</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <a id="downloadAnchor" style="display:none"></a>
+
+    <footer>
+        <p>&copy; 2026 NephroGuard AI. For educational purposes only. Not a substitute for professional medical advice.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

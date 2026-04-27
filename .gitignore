@@ -1,0 +1,35 @@
+# Virtual environments
+.venv/
+.venv311/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Model zip archives (folder is kept, zip is redundant)
+*.zip
+
+# Jupyter/Colab artifacts
+*.ipynb_checkpoints/
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Scratch/debug files
+scratch/
+*proof_test*.py
+look-into-this
+try-these
+
+# Large data (optional — remove line below if you want CSV on GitHub)
+# *.csv
